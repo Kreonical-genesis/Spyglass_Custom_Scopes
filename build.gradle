@@ -1,0 +1,41 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.15-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = "1.0.1test"
+group = "me.kreo"
+
+repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    maven {
+        name = 'ParchmentMC'
+        url = 'https://maven.parchmentmc.org'
+    }
+    gradlePluginPortal()
+    mavenCentral()
+}
+
+dependencies {
+    // Minecraft
+    minecraft "com.mojang:minecraft:1.21.11"
+
+    // Yarn mappings
+    mappings loom.layered() {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-1.21.11:2025.12.20@zip")
+    }
+
+    // Fabric Loader
+    modImplementation "net.fabricmc:fabric-loader:0.18.4"
+
+    // Fabric API
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.1+1.21.11"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}

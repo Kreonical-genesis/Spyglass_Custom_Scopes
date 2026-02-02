@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "spyglass_custom_scope",
+  "version": "1.0.0",
+  "name": "Spyglass_Custom Scope",
+  "description": "Custom spyglass scopes based on item components",
+  "authors": ["Kreo_gen"],
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "me.kreo.customscope.CustomScopeMod"
+    ]
+  },
+  "mixins": [
+    "custom_scope.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "1.21.11"
+  }
+}
